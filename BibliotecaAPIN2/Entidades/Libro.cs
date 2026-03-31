@@ -1,0 +1,14 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace BibliotecaAPIN2.Entidades
+{
+    public class Libro
+    {
+        public int Id { get; set; }
+        [Required]
+        public required string Titulo { get; set; }
+        public int AutorId { get; set; } // Clave foránea para relacionar el libro con un autor
+        public Autor? Autor { get; set; } // Propiedad de navegación para acceder al autor del libro
+
+    }
+}
