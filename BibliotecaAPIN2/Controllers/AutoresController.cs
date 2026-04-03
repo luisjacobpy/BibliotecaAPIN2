@@ -6,8 +6,8 @@ using Microsoft.EntityFrameworkCore;
 namespace BibliotecaAPIN2.Controllers
 {
     [ApiController] // Controladorer de un Web API
-    [Route("api/autores")]
-    public class AutoresController : ControllerBase
+    [Route("api/autores")] // Ruta del controlador, se accede a través de api/autores
+        public class AutoresController : ControllerBase
     {
         private readonly ApplicationDbContext context; // Inyección de dependencias para el contexto de la base de datos
 
@@ -23,8 +23,14 @@ namespace BibliotecaAPIN2.Controllers
         public async Task<IEnumerable<Autor>> Get()
         {
             return await context.Autores.ToListAsync(); // Devuelve una lista de autores obtenida de la base de datos de forma asíncrona
-
         }
+
+        [HttpGet("primero")] // api/autores/primero
+        public async Task<Autor> GetPrimerAutor()
+        {
+            return await context.Autores.FirstAsync(); 
+        }
+
 
         [HttpGet("{id:int}")] // api/autores/id
         public async Task<ActionResult<Autor>> Get(int id) 
