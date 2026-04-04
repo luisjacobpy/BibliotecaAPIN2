@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BibliotecaAPIN2.Entidades;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BibliotecaAPIN2.Controllers
 {
@@ -6,14 +7,19 @@ namespace BibliotecaAPIN2.Controllers
     [Route("api/valores")]
     public class ValoresController: ControllerBase
     {
+        private readonly IRepositorioValores repositorioValores;
+
+        public ValoresController(IRepositorioValores repositorioValores) // Constructor de la clase ValoresController, se inyecta la dependencia de IRepositorioValores a través del constructor
+        {
+            this.repositorioValores = repositorioValores;
+        }
+
         [HttpGet]
         public IEnumerable<Valor> Get()
         {
+            // Intancia de la clase RepositorioValores
+            return repositorioValores.ObtenerValores();
 
-
-
-        }
-
-        
+        }        
     }
 }
