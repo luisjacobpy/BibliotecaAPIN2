@@ -10,11 +10,13 @@ namespace BibliotecaAPIN2.Controllers
         public class AutoresController : ControllerBase
     {
         private readonly ApplicationDbContext context; // Inyección de dependencias para el contexto de la base de datos
+        private readonly ILogger<AutoresController> logger; // Lo asignamos como un estado del controlador para poder usarlo en los métodos del controlador
 
         // Constructor del controlador, se pueden inyectar dependencias aquí
-        public AutoresController(ApplicationDbContext context)
+        public AutoresController(ApplicationDbContext context, ILogger<AutoresController> logger)
         {
             this.context = context;
+            this.logger = logger;
         }
 
 
@@ -22,6 +24,11 @@ namespace BibliotecaAPIN2.Controllers
         [HttpGet]
         public async Task<IEnumerable<Autor>> Get()
         {
+            logger.LogTrace("Obtener el listado de autiores");
+            logger.LogDebug("Obteniendo el listado de autores");
+            logger.LogInformation("Obteniendo el listado de autores"); // Registra un mensaje de información en el log
+            logger.LogWarning("Obteniendo el listado de autores");
+            logger.LogCritical("Obtenienedo el listado de autores");
             return await context.Autores.ToListAsync(); // Devuelve una lista de autores obtenida de la base de datos de forma asíncrona
         }
 

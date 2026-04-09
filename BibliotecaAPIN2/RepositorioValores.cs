@@ -4,6 +4,11 @@ namespace BibliotecaAPIN2
 {
     public class RepositorioValores: IRepositorioValores // Implementación de la interfaz IRepositorioValores
     {
+        public void InsertarValor(Valor valor)
+        {
+            throw new NotImplementedException();
+        }
+
         public IEnumerable<Valor> ObtenerValores()
         {
             return new List<Valor>()
