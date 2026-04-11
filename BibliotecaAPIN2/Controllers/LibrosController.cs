@@ -22,7 +22,7 @@ namespace BibliotecaAPIN2.Controllers
             return await context.Libros.ToListAsync();
         }
 
-        [HttpGet("{id:int}")] // api/libros/id
+        [HttpGet("{id:int}", Name ="ObtenerLibro")] // api/libros/id
         public async Task<ActionResult<Libro>> Get(int id)
         {
             var libro = await context.Libros
@@ -50,7 +50,8 @@ namespace BibliotecaAPIN2.Controllers
 
             context.Add(libro);
             await context.SaveChangesAsync();
-            return Ok($"Los cambios se han guardado, ultimo cambio{libro}");
+
+            return CreatedAtRoute ("ObtenerLibro", new { id = libro.Id }, libro); // Devuelve un 201 con la ruta para obtener el libro creado
 
         }
 
